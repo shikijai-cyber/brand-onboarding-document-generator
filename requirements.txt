@@ -1,0 +1,8 @@
+nest_asyncio
+openai
+pandas
+requests
+datasets
+reportlab
+weasyprint
+playwright

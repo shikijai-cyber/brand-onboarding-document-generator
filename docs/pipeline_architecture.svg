@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,8 L10,4 z" fill="#334155" />
+    </marker>
+    <style>
+      .title { font: 700 30px Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 15px Arial, sans-serif; fill: #475569; }
+      .section { font: 700 13px Arial, sans-serif; fill: #475569; letter-spacing: 0.08em; }
+      .node { fill: #f8fafc; stroke: #334155; stroke-width: 1.6; rx: 14; }
+      .node-alt { fill: #eef6ff; stroke: #2563eb; stroke-width: 1.6; rx: 14; }
+      .node-final { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.8; rx: 14; }
+      .node-text { font: 700 15px Arial, sans-serif; fill: #0f172a; }
+      .small-text { font: 400 12px Arial, sans-serif; fill: #475569; }
+      .edge { stroke: #334155; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .edge-alt { stroke: #2563eb; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .edge-dash { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; marker-end: url(#arrow); }
+      .label { font: 700 13px Arial, sans-serif; fill: #1e293b; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="900" fill="#ffffff" />
+
+  <text x="48" y="50" class="title">Brand Data Gathering Pipeline Architecture</text>
+  <text x="48" y="76" class="subtitle">GDPval task loading, public GS1/ONS RAG, DeepSeek constructor and judge feedback loop, then PDF/HTML/Excel exports.</text>
+
+  <text x="70" y="125" class="section">INPUT AND CONTEXT</text>
+  <text x="430" y="125" class="section">GENERATION AND EVALUATION</text>
+  <text x="835" y="125" class="section">DELIVERABLES AND AUDIT</text>
+
+  <!-- Input and retrieval nodes -->
+  <rect x="70" y="150" width="250" height="72" class="node" />
+  <text x="195" y="181" text-anchor="middle" class="node-text">Task Prompt</text>
+  <text x="195" y="202" text-anchor="middle" class="small-text">GDPval assignment brief</text>
+
+  <rect x="70" y="260" width="250" height="72" class="node" />
+  <text x="195" y="291" text-anchor="middle" class="node-text">GDPval Task Loader</text>
+  <text x="195" y="312" text-anchor="middle" class="small-text">Loads task ID and metadata</text>
+
+  <rect x="70" y="370" width="250" height="72" class="node" />
+  <text x="195" y="401" text-anchor="middle" class="node-text">GS1 and ONS Sources</text>
+  <text x="195" y="422" text-anchor="middle" class="small-text">Public web context</text>
+
+  <rect x="70" y="480" width="250" height="72" class="node" />
+  <text x="195" y="511" text-anchor="middle" class="node-text">Snippet Retrieval</text>
+  <text x="195" y="532" text-anchor="middle" class="small-text">Scores and selects RAG text</text>
+
+  <!-- Generation and judge nodes -->
+  <rect x="455" y="370" width="270" height="72" class="node-alt" />
+  <text x="590" y="401" text-anchor="middle" class="node-text">Constructor LLM</text>
+  <text x="590" y="422" text-anchor="middle" class="small-text">DeepSeek generates raw HTML</text>
+
+  <rect x="455" y="480" width="270" height="72" class="node-alt" />
+  <text x="590" y="511" text-anchor="middle" class="node-text">Initial HTML Candidate</text>
+  <text x="590" y="532" text-anchor="middle" class="small-text">Question-based form draft</text>
+
+  <rect x="455" y="590" width="270" height="72" class="node-alt" />
+  <text x="590" y="621" text-anchor="middle" class="node-text">Judge LLM</text>
+  <text x="590" y="642" text-anchor="middle" class="small-text">GDPval and peer review scoring</text>
+
+  <rect x="455" y="700" width="270" height="72" class="node-alt" />
+  <text x="590" y="729" text-anchor="middle" class="node-text">Early Stop Decision</text>
+  <text x="590" y="750" text-anchor="middle" class="small-text">Score target, gaps, suggestions</text>
+
+  <rect x="805" y="590" width="250" height="72" class="node" />
+  <text x="930" y="621" text-anchor="middle" class="node-text">Judge Feedback</text>
+  <text x="930" y="642" text-anchor="middle" class="small-text">Refinement instructions</text>
+
+  <rect x="455" y="805" width="270" height="72" class="node-final" />
+  <text x="590" y="834" text-anchor="middle" class="node-text">Selected output_v3</text>
+  <text x="590" y="855" text-anchor="middle" class="small-text">Best judged final candidate</text>
+
+  <!-- Output nodes -->
+  <rect x="840" y="235" width="270" height="72" class="node-final" />
+  <text x="975" y="266" text-anchor="middle" class="node-text">Primary PDF</text>
+  <text x="975" y="287" text-anchor="middle" class="small-text">Brand_Data_Gathering.pdf</text>
+
+  <rect x="840" y="345" width="270" height="72" class="node-final" />
+  <text x="975" y="376" text-anchor="middle" class="node-text">Optional HTML Preview</text>
+  <text x="975" y="397" text-anchor="middle" class="small-text">Brand_Data_Gathering_preview.html</text>
+
+  <rect x="840" y="455" width="270" height="72" class="node-final" />
+  <text x="975" y="486" text-anchor="middle" class="node-text">Excel Audit Workbook</text>
+  <text x="975" y="507" text-anchor="middle" class="small-text">Scores, logs, provenance</text>
+
+  <rect x="840" y="735" width="270" height="72" class="node-final" />
+  <text x="975" y="766" text-anchor="middle" class="node-text">Submission Summary</text>
+  <text x="975" y="787" text-anchor="middle" class="small-text">Final artefact status check</text>
+
+  <!-- Main flow arrows -->
+  <line x1="195" y1="222" x2="195" y2="258" class="edge" />
+  <line x1="195" y1="332" x2="195" y2="368" class="edge" />
+  <line x1="195" y1="442" x2="195" y2="478" class="edge" />
+  <line x1="320" y1="516" x2="453" y2="407" class="edge" />
+  <line x1="590" y1="442" x2="590" y2="478" class="edge-alt" />
+  <line x1="590" y1="552" x2="590" y2="588" class="edge-alt" />
+  <line x1="590" y1="662" x2="590" y2="698" class="edge-alt" />
+  <line x1="590" y1="772" x2="590" y2="803" class="edge-alt" />
+
+  <!-- Feedback loop -->
+  <line x1="725" y1="736" x2="803" y2="626" class="edge" />
+  <text x="760" y="665" class="label">No</text>
+  <path d="M930,590 C930,330 730,300 640,370" class="edge" />
+  <text x="785" y="335" class="label">feedback loop</text>
+  <text x="612" y="790" class="label">Yes or max rounds</text>
+
+  <!-- Output arrows -->
+  <path d="M725,841 C790,841 790,271 838,271" class="edge-alt" />
+  <path d="M725,841 C790,841 790,381 838,381" class="edge-alt" />
+  <path d="M725,841 C790,841 790,491 838,491" class="edge-alt" />
+  <path d="M725,841 C790,841 790,771 838,771" class="edge-alt" />
+
+  <!-- Audit arrows -->
+  <path d="M725,626 C775,626 790,491 838,491" class="edge-dash" />
+  <path d="M320,516 C555,560 705,510 838,491" class="edge-dash" />
+  <path d="M725,406 C790,406 790,491 838,491" class="edge-dash" />
+</svg>
